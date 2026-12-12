@@ -1,0 +1,86 @@
+/* Define o aspeto geral de todas as páginas */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F8F8;
+    color: #1A1A1A;
+    margin: 0;
+}
+
+/* Define o espaço interior do conteúdo principal */
+main {
+    padding: 20px;
+}
+
+/* Estilização do cabeçalho da página */
+header {
+    background-color: #6DB33F;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Remove as margens extra do título */
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* Organiza a área principal de cada página */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Melhora o aspeto dos títulos principais */
+h2 {
+    color: #4A7C2F;
+    margin-bottom: 15px;
+}
+
+/* Define um espaçamento confortável entre parágrafos */
+p {
+    line-height: 1.6;
+}
+
+/* Estilização do rodapé */
+footer {
+    background-color: #F0F7EA;
+    color: #4A7C2F;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+/* Remove as margens extra do parágrafo do rodapé */
+footer p {
+    margin: 0;
+}
+
+/* Estilização do menu de navegação */
+nav {
+    background-color: #4A7C2F;
+    padding: 12px;
+    text-align: center;
+}
+
+/* Estilização das ligações do menu */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+/* Altera a cor quando o rato passa por cima de uma ligação */
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Destaca a ligação correspondente à página atual */
+nav a.ativo {
+    background-color: #F0F7EA;
+    color: #4A7C2F;
+    padding: 8px 12px;
+    border-radius: 5px;
+}
