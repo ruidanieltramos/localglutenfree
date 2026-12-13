@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EstabelecimentoController;
+use App\Http\Controllers\DistritoController;
 
 // Página inicial da aplicação.
 Route::get('/', function () {
@@ -15,3 +16,11 @@ Route::get('/estabelecimentos', [EstabelecimentoController::class, 'index'])
 // Apresenta a página individual de um estabelecimento.
 Route::get('/estabelecimentos/{estabelecimento}', [EstabelecimentoController::class, 'show'])
     ->name('estabelecimentos.show');
+
+// Lista todos os distritos.
+Route::get('/distritos', [DistritoController::class, 'index'])
+    ->name('distritos.index');
+
+// Apresenta a página individual de um distrito.
+Route::get('/distritos/{distrito}', [DistritoController::class, 'show'])
+    ->name('distritos.show');
