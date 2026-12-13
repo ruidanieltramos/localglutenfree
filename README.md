@@ -1,23 +1,21 @@
 # LocalGlutenFree
 
-Aplicação web desenvolvida em Laravel para consultar estabelecimentos com opções sem glúten, organizados por distrito.
+Aplicação Web de estabelecimentos com opções sem glúten, certificados pela Associação Portuguesa de Celíacos, em vários distritos de Portugal
 
 ## Sobre o projeto
 
-O LocalGlutenFree pretende facilitar a descoberta de restaurantes e outros estabelecimentos onde existem opções alimentares sem glúten.
-
-O projeto foi desenvolvido no âmbito do curso CTeSP de Desenvolvimento Web e Dispositivos Móveis.
+O LocalGlutenFree é um projeto desenvolvido, com o objetivo de ajudar pessoas com doença celíaca a descobrir estabelecimentos certificados pela Associação Portuguesa de Celíacos, de forma a que consigam fazer refeições fora de casa, em segurança
 
 ## Funcionalidades
 
-- Página inicial.
-- Listagem de estabelecimentos.
-- Filtro de estabelecimentos por distrito.
-- Página individual de cada estabelecimento.
-- Listagem dos distritos disponíveis.
-- Página individual de cada distrito, com os respetivos estabelecimentos.
-- Componentes Blade reutilizáveis.
-- Página personalizada para erros 404.
+- Página inicial
+- Lista de Estabelecimentos
+- Filtro de Estabelecimentos por Distrito
+- Página Individual de cada Estabelecimento
+- Listagem de Distritos
+- Página Individual de cada Distrito
+- Componentes Blade reutilizáveis
+- Página "Error 404" personalizada
 
 ## Tecnologias utilizadas
 
@@ -33,10 +31,10 @@ O projeto foi desenvolvido no âmbito do curso CTeSP de Desenvolvimento Web e Di
 
 A aplicação utiliza duas tabelas principais:
 
-- **distritos:** guarda os distritos disponíveis na aplicação.
-- **estabelecimentos:** guarda os dados dos estabelecimentos e a respetiva associação a um distrito.
+- **distritos:** guarda os distritos disponíveis
+- **estabelecimentos:** guarda os dados dos estabelecimentos e em que distrito estão localizados
 
-Foram criados Models, migrations e seeders para gerir os dados.
+Foram criados Models, Migrations e Seeders para gerir os dados e as relações entre as tabelas
 
 ## Dados de exemplo
 
@@ -46,15 +44,13 @@ A aplicação inclui três distritos:
 - Lisboa
 - Aveiro
 
-Os seeders inserem 10 estabelecimentos de exemplo, distribuídos pelos três distritos.
-
-Alguns dados são ilustrativos e deverão ser verificados antes de qualquer utilização real.
+Os Seeders inserem 10 estabelecimentos
 
 ## Instalação e execução
 
 ### 1. Clonar o repositório
 
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/ruidanieltramos/localglutenfree.git
 cd localglutenfree
 
 ### 2. Instalar as dependências
@@ -62,6 +58,8 @@ cd localglutenfree
 composer install
 
 ### 3. Configurar o ficheiro de ambiente
+
+Copiar o ficheiro `.env.example` para `.env`:
 
 cp .env.example .env
 
@@ -71,8 +69,9 @@ php artisan key:generate
 
 ### 5. Configurar a base de dados
 
-No ficheiro `.env`, configurar a ligação à base de dados MySQL:
-Criar previamente uma base de dados com o nome `localglutenfree`.
+Criar uma base de dados MySQL com o nome `localglutenfree`
+
+No ficheiro `.env`, configurar:
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -85,12 +84,14 @@ DB_PASSWORD=
 
 php artisan migrate:fresh --seed
 
-Este comando cria as tabelas e insere os dados de exemplo
-
 ### 7. Iniciar o servidor
 
 php artisan serve
 
+## Utilização de ferramentas de Inteligência Artificial
+
+ChatGPT: Ajuda na compreensão de conceitos, resolução de problemas e revisões de funcionalidades.
+
 ## Autor
 
-Rui Ramos - A22507483 - CTeSP Desenvolvimento Web e Dispositivos Móveis
+Rui Ramos - A22507483 - CTeSP de Desenvolvimento Web e Dispositivos Móveis
