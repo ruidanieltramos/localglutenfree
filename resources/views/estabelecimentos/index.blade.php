@@ -26,20 +26,10 @@
 
     </form>
 
-    {{-- Apresenta os estabelecimentos encontrados --}}
+    {{-- Apresenta os estabelecimentos encontrados através do componente --}}
     @forelse ($estabelecimentos as $estabelecimento)
 
-        <article>
-            <h3><a href="{{ route('estabelecimentos.show', $estabelecimento) }}">{{ $estabelecimento->nome }}</a></h3>
-
-            <p><strong>Cidade:</strong> {{ $estabelecimento->cidade }}</p>
-
-            <p><strong>Distrito:</strong> {{ $estabelecimento->distrito->nome }}</p>
-
-            <p><strong>Tipo de comida:</strong> {{ $estabelecimento->tipo_comida }}</p>
-
-            <p><strong>Preço:</strong> {{ $estabelecimento->intervalo_preco }}</p>
-        </article>
+        <x-estabelecimento-card :estabelecimento="$estabelecimento" />
 
     @empty
 

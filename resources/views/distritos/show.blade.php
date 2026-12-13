@@ -8,22 +8,13 @@
 
     <h3>Estabelecimentos neste distrito</h3>
 
-    {{-- Apresenta os estabelecimentos associados ao distrito --}}
+    {{-- Apresenta os estabelecimentos através do componente reutilizável --}}
     @forelse ($distrito->estabelecimentos as $estabelecimento)
 
-        <article>
-            <h3>
-                <a href="{{ route('estabelecimentos.show', $estabelecimento) }}">
-                    {{ $estabelecimento->nome }}
-                </a>
-            </h3>
-
-            <p><strong>Cidade:</strong> {{ $estabelecimento->cidade }}</p>
-
-            <p><strong>Tipo de comida:</strong> {{ $estabelecimento->tipo_comida }}</p>
-
-            <p><strong>Preço:</strong> {{ $estabelecimento->intervalo_preco }}</p>
-        </article>
+        <x-estabelecimento-card
+            :estabelecimento="$estabelecimento"
+            :mostrar-distrito="false"
+        />
 
     @empty
 
