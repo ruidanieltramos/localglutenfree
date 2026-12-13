@@ -30,7 +30,7 @@
     @forelse ($estabelecimentos as $estabelecimento)
 
         <article>
-            <h3>{{ $estabelecimento->nome }}</h3>
+            <h3><a href="{{ route('estabelecimentos.show', $estabelecimento) }}">{{ $estabelecimento->nome }}</a></h3>
 
             <p><strong>Cidade:</strong> {{ $estabelecimento->cidade }}</p>
 

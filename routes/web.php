@@ -11,3 +11,7 @@ Route::get('/', function () {
 // Lista todos os estabelecimentos e permite filtrar por distrito.
 Route::get('/estabelecimentos', [EstabelecimentoController::class, 'index'])
     ->name('estabelecimentos.index');
+
+// Apresenta a página individual de um estabelecimento.
+Route::get('/estabelecimentos/{estabelecimento}', [EstabelecimentoController::class, 'show'])
+    ->name('estabelecimentos.show');

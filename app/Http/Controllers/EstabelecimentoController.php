@@ -30,4 +30,14 @@ class EstabelecimentoController extends Controller
         // Envia os dados para a página de listagem.
         return view('estabelecimentos.index', compact('estabelecimentos', 'distritos'));
     }
+
+    // Apresenta a página individual de um estabelecimento.
+    public function show(Estabelecimento $estabelecimento)
+    {
+        // Carrega também os dados do distrito associado.
+        $estabelecimento->load('distrito');
+
+        // Envia o estabelecimento para a respetiva página.
+        return view('estabelecimentos.show', compact('estabelecimento'));
+    }
 }
