@@ -24,3 +24,8 @@ Route::get('/distritos', [DistritoController::class, 'index'])
 // Apresenta a página individual de um distrito.
 Route::get('/distritos/{distrito}', [DistritoController::class, 'show'])
     ->name('distritos.show');
+
+// Apresenta a página 404 para qualquer endereço desconhecido.
+Route::fallback(function () {
+    return response()->view('errors.404', [], 404);
+})->name('fallback');
