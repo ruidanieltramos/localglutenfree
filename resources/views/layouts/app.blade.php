@@ -21,9 +21,8 @@
         @yield('conteudo')
     </main>
 
-    <footer>
-        <p>&copy; {{ date('Y') }} LocalGlutenFree</p>
-    </footer>
+    {{-- Inclui o rodapé --}}
+    @include('partials.rodape')
 
 </body>
 </html>
