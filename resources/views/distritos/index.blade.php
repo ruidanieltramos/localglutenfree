@@ -4,23 +4,40 @@
 
 @section('conteudo')
 
-    <h2>Distritos disponíveis</h2>
+    {{-- Utiliza o componente reutilizável para apresentar os Distritos --}}
+    <x-caixa-conteudo
+        titulo="Distritos"
+        classe-titulo="titulo-estabelecimentos"
+    >
 
-    {{-- Apresenta todos os distritos registados --}}
-    @forelse ($distritos as $distrito)
+        {{-- Apresenta todos os Distritos registados --}}
+        <div class="grelha-estabelecimentos">
 
-        <article>
-            <h3>
-                <a href="{{ route('distritos.show', $distrito) }}">
-                    {{ $distrito->nome }}
-                </a>
-            </h3>
-        </article>
+            @forelse ($distritos as $distrito)
 
-    @empty
+                <article class="cartao-estabelecimento">
 
-        <p>Não existem distritos registados.</p>
+                    <div class="topo-cartao">
 
-    @endforelse
+                        <h3>{{ $distrito->nome }}</h3>
+
+                        <a class="botao-detalhes"
+                           href="{{ route('distritos.show', $distrito) }}">
+                            Ver Estabelecimentos
+                        </a>
+
+                    </div>
+
+                </article>
+
+            @empty
+
+                <p>Não existem distritos registados.</p>
+
+            @endforelse
+
+        </div>
+
+    </x-caixa-conteudo>
 
 @endsection

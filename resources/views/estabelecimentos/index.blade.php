@@ -4,15 +4,13 @@
 
 @section('conteudo')
 
-    <h2>Estabelecimentos sem glúten</h2>
+    <h2 class="titulo-estabelecimentos">Estabelecimentos</h2>
 
     {{-- Formulário para filtrar os estabelecimentos por distrito --}}
-    <form method="GET" action="{{ route('estabelecimentos.index') }}">
-
-        <label for="distrito">Filtrar por distrito:</label>
+    <form method="GET" action="{{ route('estabelecimentos.index') }}" class="filtro-estabelecimentos">
 
         <select name="distrito" id="distrito">
-            <option value="">Todos os distritos</option>
+            <option value="">Todos</option>
 
             @foreach ($distritos as $distrito)
                 <option value="{{ $distrito->slug }}"
@@ -22,19 +20,23 @@
             @endforeach
         </select>
 
-        <button type="submit">Filtrar</button>
+        <button type="submit">Aplicar Filtro</button>
 
     </form>
 
-    {{-- Apresenta os estabelecimentos encontrados através do componente --}}
-    @forelse ($estabelecimentos as $estabelecimento)
+    {{-- Apresenta os estabelecimentos numa grelha de cartões --}}
+    <div class="grelha-estabelecimentos">
 
-        <x-estabelecimento-card :estabelecimento="$estabelecimento" />
+        @forelse ($estabelecimentos as $estabelecimento)
 
-    @empty
+            <x-estabelecimento-card :estabelecimento="$estabelecimento" />
 
-        <p>Não foram encontrados estabelecimentos para este distrito.</p>
+        @empty
 
-    @endforelse
+            <p>Não foram encontrados estabelecimentos para este distrito.</p>
+
+        @endforelse
+
+    </div>
 
 @endsection

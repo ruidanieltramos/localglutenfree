@@ -7,21 +7,16 @@ use App\Models\Distrito;
 
 class EstabelecimentoSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
+    // Cria os Estabelecimentos
     public function run(): void
     {
-        // Procura os três distritos através dos respetivos slugs.
+        // Procura os Distritos
         $porto = Distrito::where('slug', 'porto')->firstOrFail();
         $lisboa = Distrito::where('slug', 'lisboa')->firstOrFail();
         $aveiro = Distrito::where('slug', 'aveiro')->firstOrFail();
 
-        // --------------------------------------------------
-        // ESTABELECIMENTOS DO DISTRITO DO PORTO
-        // --------------------------------------------------
+        // Estabelecimentos do Distrito do Porto
 
-        // 1. Pizzeria Italiana Con Essenza
         $porto->estabelecimentos()->create([
             'nome' => 'Pizzeria Italiana Con Essenza',
             'cidade' => 'Maia',
@@ -35,7 +30,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Pizzaria italiana localizada na Maia, com oferta de pizzas tradicionais.',
         ]);
 
-        // 2. Ristorante Italiano Con Essenza
         $porto->estabelecimentos()->create([
             'nome' => 'Ristorante Italiano Con Essenza',
             'cidade' => 'Matosinhos',
@@ -49,7 +43,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Restaurante italiano localizado em Matosinhos.',
         ]);
 
-        // 3. Padaria Celícias
         $porto->estabelecimentos()->create([
             'nome' => 'Padaria Celícias',
             'cidade' => 'Gaia',
@@ -63,7 +56,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Padaria e pastelaria localizada em Vila Nova de Gaia.',
         ]);
 
-        // 4. Sergio Crivelli
         $porto->estabelecimentos()->create([
             'nome' => 'Sergio Crivelli',
             'cidade' => 'Matosinhos',
@@ -77,7 +69,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Restaurante italiano localizado em Matosinhos.',
         ]);
 
-        // 5. Com Cuore
         $porto->estabelecimentos()->create([
             'nome' => 'Com Cuore',
             'cidade' => 'Porto',
@@ -91,11 +82,8 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Café localizado no centro da cidade do Porto.',
         ]);
 
-        // --------------------------------------------------
-        // ESTABELECIMENTOS DO DISTRITO DE LISBOA
-        // --------------------------------------------------
+        // Estabelecimentos do Distrito de Lisboa
 
-        // 6. Trattoria
         $lisboa->estabelecimentos()->create([
             'nome' => 'Trattoria',
             'cidade' => 'Lisboa',
@@ -109,7 +97,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Restaurante italiano localizado em Lisboa.',
         ]);
 
-        // 7. Rice Me Deli
         $lisboa->estabelecimentos()->create([
             'nome' => 'Rice Me Deli',
             'cidade' => 'Lisboa',
@@ -123,7 +110,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Confeitaria localizada em Lisboa.',
         ]);
 
-        // 8. Bali do Cais
         $lisboa->estabelecimentos()->create([
             'nome' => 'Bali do Cais',
             'cidade' => 'Lisboa',
@@ -137,7 +123,6 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Restaurante de comida indonésia localizado em Lisboa.',
         ]);
 
-        // 9. Gelateria Italiana Fabio Lupi
         $lisboa->estabelecimentos()->create([
             'nome' => 'Gelateria Italiana Fabio Lupi',
             'cidade' => 'Cascais',
@@ -151,22 +136,19 @@ class EstabelecimentoSeeder extends Seeder
             'descricao' => 'Gelataria italiana localizada em Cascais.',
         ]);
 
-        // --------------------------------------------------
-        // ESTABELECIMENTO DO DISTRITO DE AVEIRO
-        // --------------------------------------------------
+        // Estabelecimentos do Distrito de Aveiro
 
-        // 10. Sabores Livres Aveiro (dados fictícios)
         $aveiro->estabelecimentos()->create([
             'nome' => 'Sabores Livres Aveiro',
             'cidade' => 'Aveiro',
             'tipo_comida' => 'Café e Pastelaria',
             'intervalo_preco' => '5-15€',
             'preco_medio' => 10.00,
-            'morada' => 'Morada fictícia - a definir',
-            'codigo_postal' => '0000-000',
-            'telefone' => null,
+            'morada' => 'Rua Pinheiro Sobral, 184',
+            'codigo_postal' => '3800-123',
+            'telefone' => 919293949,
             'data_registo' => '2026-12-01',
-            'descricao' => 'Estabelecimento fictício criado para demonstração da plataforma.',
+            'descricao' => 'Bolos caseiros de Aveiro',
         ]);
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 
-// Define os campos que podem ser preenchidos em conjunto.
+// Indica os campos que podem ser preenchidos em conjunto
 #[Fillable([
     'distrito_id',
     'nome',
@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 ])]
 class Estabelecimento extends Model
 {
-    // Cada estabelecimento pertence a um único distrito.
+    // Cada estabelecimento pertence a um distrito
     public function distrito(): BelongsTo
     {
         return $this->belongsTo(Distrito::class);

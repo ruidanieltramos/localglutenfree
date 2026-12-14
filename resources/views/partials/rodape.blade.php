@@ -1,4 +1,3 @@
-{{-- Rodapé da aplicação --}}
 <footer>
-    <p>&copy; {{ date('Y') }} LocalGlutenFree</p>
+    <p>LocalGlutenFree &copy; {{ date('Y') }} - Rui Ramos</p>
 </footer>

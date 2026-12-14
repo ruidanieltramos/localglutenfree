@@ -9,7 +9,7 @@ class DistritoSeeder extends Seeder
 {
     public function run(): void
     {
-        // Regista os três distritos disponíveis na aplicação.
+        // Cria os três distritos (nome/slug)
         Distrito::create([
             'nome' => 'Porto',
             'slug' => 'porto',

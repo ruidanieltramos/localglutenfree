@@ -4,36 +4,79 @@
 
 @section('conteudo')
 
-    <h2>{{ $estabelecimento->nome }}</h2>
+    {{-- Caminho de navegação entre estabelecimentos e estabelecimento selecionado --}}
+    <div class="caminho-detalhes">
 
-    <p><strong>Cidade:</strong> {{ $estabelecimento->cidade }}</p>
+        <a href="{{ route('estabelecimentos.index') }}" class="botao-caminho">
+            Estabelecimentos
+        </a>
 
-    <p><strong>Distrito:</strong> {{ $estabelecimento->distrito->nome }}</p>
+        <span class="separador-caminho">›</span>
 
-    <p><strong>Tipo de comida:</strong> {{ $estabelecimento->tipo_comida }}</p>
+        <span class="estabelecimento-atual">
+            {{ $estabelecimento->nome }}
+        </span>
 
-    <p><strong>Preço:</strong> {{ $estabelecimento->intervalo_preco }}</p>
+    </div>
 
-    <p><strong>Morada:</strong> {{ $estabelecimento->morada }}</p>
+    {{-- Cartões com os detalhes do estabelecimento --}}
+    <div class="grelha-detalhes">
 
-    @if ($estabelecimento->codigo_postal)
-        <p><strong>Código postal:</strong> {{ $estabelecimento->codigo_postal }}</p>
-    @endif
+        {{-- Primeiro cartão --}}
+        <section class="cartao-detalhes">
 
-    @if ($estabelecimento->telefone)
-        <p><strong>Telefone:</strong> {{ $estabelecimento->telefone }}</p>
-    @endif
+            <p>
+                <strong>Nome:</strong>
+                {{ $estabelecimento->nome }}
+            </p>
 
-    @if ($estabelecimento->preco_medio)
-        <p><strong>Preço médio:</strong> {{ number_format($estabelecimento->preco_medio, 2, ',', '.') }} €</p>
-    @endif
+            <p>
+                <strong>Tipo de Comida:</strong>
+                {{ $estabelecimento->tipo_comida }}
+            </p>
 
-    @if ($estabelecimento->descricao)
-        <p><strong>Descrição:</strong> {{ $estabelecimento->descricao }}</p>
-    @endif
+            <p>
+                <strong>Preço Médio:</strong>
 
-    <p><strong>Data de registo:</strong> {{ $estabelecimento->data_registo }}</p>
+                @if ($estabelecimento->preco_medio)
+                    {{ number_format($estabelecimento->preco_medio, 2, ',', '.') }} €
+                @else
+                    Não disponível
+                @endif
+            </p>
 
-    <a href="{{ route('estabelecimentos.index') }}">Voltar aos estabelecimentos</a>
+            <p>
+                <strong>Telefone:</strong>
+                {{ $estabelecimento->telefone ?: 'Não disponível' }}
+            </p>
+
+        </section>
+
+        {{-- Segundo cartão --}}
+        <section class="cartao-detalhes">
+
+            <p>
+                <strong>Morada:</strong>
+                {{ $estabelecimento->morada }}
+            </p>
+
+            <p>
+                <strong>Código Postal:</strong>
+                {{ $estabelecimento->codigo_postal ?: 'Não disponível' }}
+            </p>
+
+            <p>
+                <strong>Distrito:</strong>
+                {{ $estabelecimento->distrito->nome }}
+            </p>
+
+            <p>
+                <strong>Freguesia:</strong>
+                {{ $estabelecimento->cidade }}
+            </p>
+
+        </section>
+
+    </div>
 
 @endsection

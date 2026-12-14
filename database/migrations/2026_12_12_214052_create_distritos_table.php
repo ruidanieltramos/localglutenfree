@@ -8,24 +8,24 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Cria a tabela dos distritos.
+        // Cria a tabela dos Distritos
         Schema::create('distritos', function (Blueprint $table) {
             $table->id();
 
-            // Nome do distrito.
+            // Nome do Distrito
             $table->string('nome', 100);
 
-            // Identificador único utilizado nos endereços.
+            // Slug utilizado nos endereços das páginas
             $table->string('slug')->unique();
 
-            // Datas de criação e atualização.
+            // Datas de criação e atualização
             $table->timestamps();
         });
     }
 
     public function down(): void
     {
-        // Remove a tabela caso seja necessário reverter a migration.
+        // Elimina a tabela dos distritos
         Schema::dropIfExists('distritos');
     }
 };

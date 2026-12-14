@@ -9,7 +9,9 @@
     <p>A página que procuras não existe ou foi removida.</p>
 
     <p>
-        <a href="{{ route('inicio') }}">Voltar à página inicial</a>
+        <a href="{{ route('inicio') }}" class="botao-detalhes">
+            Voltar à página inicial
+        </a>
     </p>
 
 @endsection

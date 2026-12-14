@@ -1,20 +1,36 @@
 @props(['estabelecimento', 'mostrarDistrito' => true])
 
-{{-- Cartão reutilizável com a informação de um estabelecimento --}}
-<article>
-    <h3>
-        <a href="{{ route('estabelecimentos.show', $estabelecimento) }}">
+{{-- Cartão com a informação de um estabelecimento --}}
+<article class="cartao-estabelecimento">
+
+    <div class="topo-cartao">
+
+        <h3>
             {{ $estabelecimento->nome }}
+        </h3>
+
+        <a class="botao-detalhes"
+           href="{{ route('estabelecimentos.show', $estabelecimento) }}">
+            Ver Detalhes
         </a>
-    </h3>
 
-    <p><strong>Cidade:</strong> {{ $estabelecimento->cidade }}</p>
+    </div>
 
-    @if ($mostrarDistrito)
-        <p><strong>Distrito:</strong> {{ $estabelecimento->distrito->nome }}</p>
-    @endif
+    <p class="localizacao-estabelecimento">
+        @if ($mostrarDistrito)
+            {{ $estabelecimento->distrito->nome }} -
+        @endif
+        {{ $estabelecimento->cidade }}
+    </p>
 
-    <p><strong>Tipo de comida:</strong> {{ $estabelecimento->tipo_comida }}</p>
+    <div class="linha-cartao"></div>
 
-    <p><strong>Preço:</strong> {{ $estabelecimento->intervalo_preco }}</p>
+    <div class="informacao-cartao">
+        <span>{{ $estabelecimento->tipo_comida }}</span>
+
+        <span>
+            {{ str_replace('-', '€ - ', str_replace('€', '', $estabelecimento->intervalo_preco)) }}€
+        </span>
+    </div>
+
 </article>

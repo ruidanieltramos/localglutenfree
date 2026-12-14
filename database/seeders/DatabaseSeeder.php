@@ -6,15 +6,13 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Executa os seeders da aplicação.
-     */
+    // Executa os seeders da aplicação
     public function run(): void
     {
-        // Primeiro, regista os distritos.
+        // Criar os Distritos
         $this->call(DistritoSeeder::class);
 
-        // Depois, regista os estabelecimentos associados aos distritos.
+        // Criar os Estabelecimentos
         $this->call(EstabelecimentoSeeder::class);
     }
 }

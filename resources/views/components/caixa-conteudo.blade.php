@@ -1,8 +1,8 @@
-@props(['titulo'])
+@props(['titulo', 'classeTitulo' => ''])
 
-{{-- Caixa reutilizável para apresentar conteúdo com um título --}}
+{{-- Caixa de conteúdo com título --}}
 <section>
-    <h2>{{ $titulo }}</h2>
+    <h2 class="{{ $classeTitulo }}">{{ $titulo }}</h2>
 
     {{ $slot }}
 </section>

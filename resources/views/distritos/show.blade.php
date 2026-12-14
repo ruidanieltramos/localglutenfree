@@ -4,26 +4,37 @@
 
 @section('conteudo')
 
-    <h2>{{ $distrito->nome }}</h2>
+    {{-- Navegação entre Distritos e Distrito selecionado --}}
+    <div class="caminho-distritos">
 
-    <h3>Estabelecimentos neste distrito</h3>
+        <a href="{{ route('distritos.index') }}" class="botao-caminho">
+            Distritos
+        </a>
 
-    {{-- Apresenta os estabelecimentos através do componente reutilizável --}}
-    @forelse ($distrito->estabelecimentos as $estabelecimento)
+        <span class="separador-caminho">›</span>
 
-        <x-estabelecimento-card
-            :estabelecimento="$estabelecimento"
-            :mostrar-distrito="false"
-        />
+        <span class="distrito-atual">
+            {{ $distrito->nome }}
+        </span>
 
-    @empty
+    </div>
 
-        <p>Não existem estabelecimentos registados neste distrito.</p>
+    {{-- Apresenta os Estabelecimentos numa grelha de cartões --}}
+    <div class="grelha-estabelecimentos">
 
-    @endforelse
+        @forelse ($distrito->estabelecimentos->sortBy('nome') as $estabelecimento)
 
-    <p>
-        <a href="{{ route('distritos.index') }}">Voltar aos distritos</a>
-    </p>
+            <x-estabelecimento-card
+                :estabelecimento="$estabelecimento"
+                :mostrar-distrito="false"
+            />
+
+        @empty
+
+            <p>Não existem estabelecimentos registados neste distrito.</p>
+
+        @endforelse
+
+    </div>
 
 @endsection
