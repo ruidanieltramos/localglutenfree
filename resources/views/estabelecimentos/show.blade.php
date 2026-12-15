@@ -4,7 +4,7 @@
 
 @section('conteudo')
 
-    {{-- Caminho de navegação entre estabelecimentos e estabelecimento selecionado --}}
+    {{-- Navegação entre Estabelecimentos e Estabelecimento selecionado --}}
     <div class="caminho-detalhes">
 
         <a href="{{ route('estabelecimentos.index') }}" class="botao-caminho">
@@ -19,7 +19,7 @@
 
     </div>
 
-    {{-- Cartões com os detalhes do estabelecimento --}}
+    {{-- Cartões com os detalhes do Estabelecimento --}}
     <div class="grelha-detalhes">
 
         {{-- Primeiro cartão --}}
@@ -73,6 +73,26 @@
             <p>
                 <strong>Freguesia:</strong>
                 {{ $estabelecimento->cidade }}
+            </p>
+
+        </section>
+
+        {{-- Terceiro cartão --}}
+        <section class="cartao-detalhes">
+
+            <p>
+                <strong>Descrição:</strong>
+                {{ $estabelecimento->descricao ?: 'Não disponível' }}
+            </p>
+
+            <p>
+                <strong>Data de Registo:</strong>
+
+                @if ($estabelecimento->data_registo)
+                    {{ \Carbon\Carbon::parse($estabelecimento->data_registo)->format('d/m/Y') }}
+                @else
+                    Não disponível
+                @endif
             </p>
 
         </section>
